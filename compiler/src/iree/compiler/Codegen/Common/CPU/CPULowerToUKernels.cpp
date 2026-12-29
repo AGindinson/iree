@@ -17,6 +17,7 @@
 #include "iree/compiler/Dialect/Encoding/IR/EncodingTypes.h"
 #include "iree/compiler/Dialect/Encoding/Utils/Utils.h"
 #include "llvm/ADT/Repeated.h"
+#include "llvm/Support/raw_ostream.h"
 #include "mlir/Dialect/Arith/IR/Arith.h"
 #include "mlir/Dialect/Linalg/IR/Linalg.h"
 #include "mlir/Dialect/Linalg/IR/LinalgInterfaces.h"
@@ -98,7 +99,8 @@ struct FnNameAndDefAttrs {
 /// `ukernelName` on the target described by `targetAttr`.
 static FnNameAndDefAttrs
 getFnNameAndDefAttrs(const char *ukernelName, RewriterBase &rewriter,
-                     IREE::HAL::ExecutableTargetAttr targetAttr) {
+                     IREE::HAL::ExecutableTargetAttr targetAttr,
+                     ArrayRef<Type> elementTypes = {}) {
   FnNameAndDefAttrs result;
   if (isVMVXBackend(targetAttr)) {
     result.name = std::string("vmvx.") + ukernelName;
@@ -111,6 +113,17 @@ getFnNameAndDefAttrs(const char *ukernelName, RewriterBase &rewriter,
                                  rewriter.getStringAttr("vmvx"));
   } else {
     result.name = std::string("iree_uk_") + ukernelName;
+    // Give each buffer type combination a distinct symbol in the embedded
+    // CPU bitcode. Keep the public C names for externally supplied ukernels.
+    auto config = targetAttr.getConfiguration();
+    auto linkBitcode =
+        config ? config.getAs<BoolAttr>("link_ukernel_bitcode") : BoolAttr{};
+    if (!linkBitcode || linkBitcode.getValue()) {
+      llvm::raw_string_ostream os(result.name);
+      for (Type type : elementTypes) {
+        os << "_" << type;
+      }
+    }
     result.defAttrs.emplace_back(
         rewriter.getStringAttr("hal.import.fields"),
         rewriter.getArrayAttr({rewriter.getStringAttr("processor_data")}));
@@ -257,7 +270,8 @@ matchDAGForUKernel(RewriterBase &rewriter, linalg::Mmt4DOp op,
   Value k0 = getDimAsI32(rewriter, loc, rhs, 3);
   Value flagsVal = arith::ConstantOp::create(rewriter, loc,
                                              rewriter.getI32IntegerAttr(flags));
-  auto fn = getFnNameAndDefAttrs(ukernelName, rewriter, targetAttr);
+  auto fn = getFnNameAndDefAttrs(ukernelName, rewriter, targetAttr,
+                                 {lhsElemType, rhsElemType, outElemType});
   SmallVector<Type> returnTypes =
       getUKernelGenericReturnTypes(targetAttr, outType);
   auto genericMicroKernelOp = IREE::Codegen::UKernelGenericOp::create(
@@ -370,7 +384,8 @@ matchDAGForUKernel(RewriterBase &rewriter, linalg::GenericOp op,
   Value flagsVal = arith::ConstantOp::create(rewriter, loc,
                                              rewriter.getI32IntegerAttr(flags));
 
-  auto fn = getFnNameAndDefAttrs(ukernelName, rewriter, targetAttr);
+  auto fn = getFnNameAndDefAttrs(ukernelName, rewriter, targetAttr,
+                                 {inElem, filterElem, outElem});
   SmallVector<Type> returnTypes =
       getUKernelGenericReturnTypes(targetAttr, outputType);
 
@@ -511,7 +526,8 @@ matchDAGForUKernel(RewriterBase &rewriter, linalg::PackOp op,
   Value outSize3 = tensor::DimOp::create(rewriter, loc, out, 3);
   Value flagsVal = arith::ConstantOp::create(rewriter, loc,
                                              rewriter.getI32IntegerAttr(flags));
-  auto fn = getFnNameAndDefAttrs(ukernelName, rewriter, targetAttr);
+  auto fn =
+      getFnNameAndDefAttrs(ukernelName, rewriter, targetAttr, {inElemType});
   SmallVector<Type> returnTypes =
       getUKernelGenericReturnTypes(targetAttr, outType);
   auto genericMicroKernelOp = IREE::Codegen::UKernelGenericOp::create(
@@ -599,7 +615,8 @@ matchDAGForUKernel(RewriterBase &rewriter, linalg::UnPackOp op,
   Value outSize1 = tensor::DimOp::create(rewriter, loc, out, 1);
   Value flagsVal = arith::ConstantOp::create(rewriter, loc,
                                              rewriter.getI32IntegerAttr(flags));
-  auto fn = getFnNameAndDefAttrs(ukernelName, rewriter, targetAttr);
+  auto fn =
+      getFnNameAndDefAttrs(ukernelName, rewriter, targetAttr, {inElemType});
   SmallVector<Type> returnTypes =
       getUKernelGenericReturnTypes(targetAttr, outType);
   auto genericMicroKernelOp = IREE::Codegen::UKernelGenericOp::create(

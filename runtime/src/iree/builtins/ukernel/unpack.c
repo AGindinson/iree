@@ -283,3 +283,10 @@ IREE_UK_EXPORT void iree_uk_unpack(
                                     .cpu_data = cpu_data};
   iree_uk_unpack_p(&params);
 }
+
+#ifdef IREE_DEVICE_STANDALONE
+IREE_UK_BITCODE_ALIAS(iree_uk_unpack, f32);
+IREE_UK_BITCODE_ALIAS(iree_uk_unpack, bf16);
+IREE_UK_BITCODE_ALIAS(iree_uk_unpack, i32);
+IREE_UK_BITCODE_ALIAS(iree_uk_unpack, f16);
+#endif

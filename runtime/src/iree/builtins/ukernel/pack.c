@@ -350,3 +350,11 @@ IREE_UK_EXPORT void iree_uk_pack(
                                   .cpu_data = cpu_data};
   iree_uk_pack_p(&params);
 }
+
+#ifdef IREE_DEVICE_STANDALONE
+IREE_UK_BITCODE_ALIAS(iree_uk_pack, f32);
+IREE_UK_BITCODE_ALIAS(iree_uk_pack, bf16);
+IREE_UK_BITCODE_ALIAS(iree_uk_pack, i32);
+IREE_UK_BITCODE_ALIAS(iree_uk_pack, f16);
+IREE_UK_BITCODE_ALIAS(iree_uk_pack, i8);
+#endif

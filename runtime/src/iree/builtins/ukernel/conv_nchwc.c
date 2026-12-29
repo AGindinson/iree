@@ -217,3 +217,8 @@ IREE_UK_EXPORT iree_uk_uint32_t iree_uk_conv_nchwc_info(
       .k0 = k0, .c0 = c0, .flags = flags, .cpu_data = cpu_data};
   return iree_uk_conv_nchwc_info_p(&params);
 }
+
+#ifdef IREE_DEVICE_STANDALONE
+IREE_UK_BITCODE_ALIAS(iree_uk_conv_nchwc, f32_f32_f32);
+IREE_UK_BITCODE_ALIAS(iree_uk_conv_nchwc, i8_i8_i32);
+#endif

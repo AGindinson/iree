@@ -21,7 +21,7 @@ func.func @mmt4d_f32f32f32(%arg0 : tensor<?x?x16x1xf32>, %arg1 : tensor<?x?x16x1
 //  CHECK-DAG:   %[[M:.+]] = tensor.dim %[[ARG0]], %[[C0]]
 //  CHECK-DAG:   %[[N:.+]] = tensor.dim %[[ARG1]], %[[C0]]
 //  CHECK-DAG:   %[[K:.+]] = tensor.dim %[[ARG1]], %[[C1]]
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d_f32_f32_f32"
 // CHECK-SAME:       ins(%[[ARG0]], %[[ARG1]] :
 // CHECK-SAME:       outs(%[[ARG2]] :
 // CHECK-SAME:       (%[[M]], %[[N]], %[[K]], %[[C16_i32]], %[[C16_i32]], %[[C1_i32]], %[[FLAGS]] :
@@ -49,7 +49,7 @@ func.func @mmt4d_no_ukernels_attr_f32f32f32(%arg0 : tensor<?x?x16x1xf32>, %arg1 
 //  CHECK-DAG:   %[[M:.+]] = tensor.dim %[[ARG0]], %[[C0]]
 //  CHECK-DAG:   %[[N:.+]] = tensor.dim %[[ARG1]], %[[C0]]
 //  CHECK-DAG:   %[[K:.+]] = tensor.dim %[[ARG1]], %[[C1]]
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d_f32_f32_f32"
 // CHECK-SAME:       ins(%[[ARG0]], %[[ARG1]] :
 // CHECK-SAME:       outs(%[[ARG2]] :
 // CHECK-SAME:       (%[[M]], %[[N]], %[[K]], %[[C16_i32]], %[[C16_i32]], %[[C1_i32]], %[[FLAGS]] :
@@ -79,7 +79,7 @@ func.func @mmt4d_f32f32f32_with_only_mmt4d_ukernel_enabled(%arg0 : tensor<?x?x16
   return %0 : tensor<?x?x16x16xf32>
 }
 // CHECK-LABEL: func @mmt4d_f32f32f32_with_only_mmt4d_ukernel_enabled(
-//      CHECK:   iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   iree_codegen.ukernel.generic "iree_uk_mmt4d_f32_f32_f32"
 
 // -----
 
@@ -92,7 +92,7 @@ func.func @mmt4d_f32f32f32_with_only_foo_mmt4d_bar_ukernel_enabled(%arg0 : tenso
   return %0 : tensor<?x?x16x16xf32>
 }
 // CHECK-LABEL: func @mmt4d_f32f32f32_with_only_foo_mmt4d_bar_ukernel_enabled(
-//      CHECK:   iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   iree_codegen.ukernel.generic "iree_uk_mmt4d_f32_f32_f32"
 
 // -----
 
@@ -131,7 +131,7 @@ func.func @mmt4d_fill(%arg0 : tensor<?x?x16x1xf32>, %arg1 : tensor<?x?x16x1xf32>
 //  CHECK-DAG:   %[[M:.+]] = tensor.dim %[[ARG0]], %[[C0]]
 //  CHECK-DAG:   %[[N:.+]] = tensor.dim %[[ARG1]], %[[C0]]
 //  CHECK-DAG:   %[[K:.+]] = tensor.dim %[[ARG1]], %[[C1]]
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d_f32_f32_f32"
 // CHECK-SAME:       ins(%[[ARG0]], %[[ARG1]] :
 // CHECK-SAME:       outs(%[[ARG2]] :
 // CHECK-SAME:       (%[[M]], %[[N]], %[[K]], %[[C16_i32]], %[[C16_i32]], %[[C1_i32]], %[[FLAGS]] :
@@ -160,7 +160,7 @@ func.func @mmt4d_i8i8i32(%arg0 : tensor<?x?x16x2xi8>, %arg1 : tensor<?x?x16x2xi8
 //  CHECK-DAG:   %[[M:.+]] = tensor.dim %[[ARG0]], %[[C0]]
 //  CHECK-DAG:   %[[N:.+]] = tensor.dim %[[ARG1]], %[[C0]]
 //  CHECK-DAG:   %[[K:.+]] = tensor.dim %[[ARG1]], %[[C1]]
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d_i8_i8_i32"
 // CHECK-SAME:       ins(%[[ARG0]], %[[ARG1]] :
 // CHECK-SAME:       outs(%[[ARG2]] :
 // CHECK-SAME:       (%[[M]], %[[N]], %[[K]], %[[C16_i32]], %[[C16_i32]], %[[C2_i32]], %[[FLAGS]] :
@@ -189,7 +189,7 @@ func.func @mmt4d_i8i4i32(%arg0 : tensor<?x?x4x16xi8>, %arg1 : tensor<?x?x8x16xi4
 //  CHECK-DAG:   %[[M:.+]] = tensor.dim %[[ARG0]], %[[C0]]
 //  CHECK-DAG:   %[[N:.+]] = tensor.dim %[[ARG1]], %[[C0]]
 //  CHECK-DAG:   %[[K:.+]] = tensor.dim %[[ARG1]], %[[C1]]
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d_i8_i4_i32"
 // CHECK-SAME:       ins(%[[ARG0]], %[[ARG1]] :
 // CHECK-SAME:       outs(%[[ARG2]] :
 // CHECK-SAME:       (%[[M]], %[[N]], %[[K]], %[[C4_i32]], %[[C8_i32]], %[[C16_i32]], %[[FLAGS]] :
@@ -217,7 +217,7 @@ func.func @mmt4d_i16i16i32(%arg0 : tensor<?x?x16x2xi16>, %arg1 : tensor<?x?x16x2
 //  CHECK-DAG:   %[[M:.+]] = tensor.dim %[[ARG0]], %[[C0]]
 //  CHECK-DAG:   %[[N:.+]] = tensor.dim %[[ARG1]], %[[C0]]
 //  CHECK-DAG:   %[[K:.+]] = tensor.dim %[[ARG1]], %[[C1]]
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d_i16_i16_i32"
 // CHECK-SAME:       ins(%[[ARG0]], %[[ARG1]] :
 // CHECK-SAME:       outs(%[[ARG2]] :
 // CHECK-SAME:       (%[[M]], %[[N]], %[[K]], %[[C16_i32]], %[[C16_i32]], %[[C2_i32]], %[[FLAGS]] :
@@ -246,7 +246,7 @@ func.func @mmt4d_f16f16f16(%arg0 : tensor<?x?x16x1xf16>, %arg1 : tensor<?x?x16x1
 //  CHECK-DAG:   %[[M:.+]] = tensor.dim %[[ARG0]], %[[C0]]
 //  CHECK-DAG:   %[[N:.+]] = tensor.dim %[[ARG1]], %[[C0]]
 //  CHECK-DAG:   %[[K:.+]] = tensor.dim %[[ARG1]], %[[C1]]
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d_f16_f16_f16"
 // CHECK-SAME:       ins(%[[ARG0]], %[[ARG1]] :
 // CHECK-SAME:       outs(%[[ARG2]] :
 // CHECK-SAME:       (%[[M]], %[[N]], %[[K]], %[[C16_i32]], %[[C16_i32]], %[[C1_i32]], %[[FLAGS]] :
@@ -274,7 +274,7 @@ func.func @mmt4d_bf16bf16f32(%arg0 : tensor<?x?x16x2xbf16>, %arg1 : tensor<?x?x1
 //  CHECK-DAG:   %[[M:.+]] = tensor.dim %[[ARG0]], %[[C0]]
 //  CHECK-DAG:   %[[N:.+]] = tensor.dim %[[ARG1]], %[[C0]]
 //  CHECK-DAG:   %[[K:.+]] = tensor.dim %[[ARG1]], %[[C1]]
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d_bf16_bf16_f32"
 // CHECK-SAME:       ins(%[[ARG0]], %[[ARG1]] :
 // CHECK-SAME:       outs(%[[ARG2]] :
 // CHECK-SAME:       (%[[M]], %[[N]], %[[K]], %[[C16_i32]], %[[C16_i32]], %[[C2_i32]], %[[FLAGS]] :
@@ -283,7 +283,7 @@ func.func @mmt4d_bf16bf16f32(%arg0 : tensor<?x?x16x2xbf16>, %arg1 : tensor<?x?x1
 // -----
 
 // CHECK-LABEL: func @pack_i8i8_x86(
-//       CHECK: ukernel.generic "iree_uk_pack"
+//       CHECK: ukernel.generic "iree_uk_pack_i8"
 func.func @pack_i8i8_x86(%arg0 : tensor<?x?xi8>, %arg1 : tensor<?x?x7x8xi8>, %arg2 : i8) -> tensor<?x?x7x8xi8> attributes {
   hal.executable.target = #hal.executable.target<"llvm-cpu", "xyz", {ukernels = "all", target_triple="x86_64-xyz-xyz", cpu_features="+avx512f"}>
 } {
@@ -593,7 +593,7 @@ func.func @mmt4d_i16u4i32_extend_producers(%arg0: tensor<10x10x1x8xi16>, %arg1: 
 // CHECK-SAME:     %[[ARG0:[a-zA-Z0-9]+]]: tensor<10x10x1x8xi16>
 // CHECK-SAME:     %[[ARG1:[a-zA-Z0-9]+]]: tensor<10x10x32x8xi4>
 // CHECK-SAME:     %[[ARG2:[a-zA-Z0-9]+]]: tensor<10x10x1x32xi32>
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_mmt4d_i16_ui4_i32"
 // CHECK-SAME:       ins(%[[ARG0]], %[[ARG1]] :
 // CHECK-SAME:       outs(%[[ARG2]] :
 //      CHECK:   return %[[MICRO_KERNEL]]#0
@@ -625,7 +625,7 @@ func.func @conv_nchwc_f32f32f32(%input: tensor<1x1x16x16x16xf32>, %filter: tenso
 //  CHECK-DAG:   %[[C1_I32:.+]] = arith.constant 1 : i32
 // Flag constant: 769 = 0x301 = ACCUMULATE (0x100) | ALLOW_GENERIC_FALLBACK_TILE_FUNCTION (0x200) | TYPE_F32F32F32 (0x1)
 //  CHECK-DAG:   %[[FLAGS:.+]] = arith.constant 769 : i32
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_conv_nchwc"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_conv_nchwc_f32_f32_f32"
 // CHECK-SAME:       ins(%[[INPUT]], %[[FILTER]] :
 // CHECK-SAME:       outs(%[[OUTPUT]] :
 // CHECK-SAME:       (%[[C1]], %[[C1]], %[[C14]], %[[C14]], %[[C1]], %[[C3]], %[[C3]], %[[C16_I32]], %[[C16_I32]], %[[C1_I32]], %[[C1_I32]], %[[FLAGS]] :
@@ -661,7 +661,7 @@ func.func @conv_nchwc_s8s8s32(%input: tensor<1x2x16x16x4xi8>, %filter: tensor<3x
 //  CHECK-DAG:   %[[C0:.+]] = arith.constant 4 : i32
 // Flag constant: 770 = 0x302 = ACCUMULATE (0x100) | ALLOW_GENERIC_FALLBACK_TILE_FUNCTION (0x200) | TYPE_S8S8S32 (0x2)
 //  CHECK-DAG:   %[[FLAGS:.+]] = arith.constant 770 : i32
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_conv_nchwc"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_conv_nchwc_i8_i8_i32"
 // CHECK-SAME:       ins(%[[INPUT]], %[[FILTER]] :
 // CHECK-SAME:       outs(%[[OUTPUT]] :
 // CHECK-SAME:       %[[K0]], %[[C0]], %{{.+}}, %{{.+}}, %[[FLAGS]] :
@@ -803,7 +803,7 @@ func.func @conv_nchwc_s8s8s32_zero_fill(%input: tensor<1x1x16x16x4xi8>, %filter:
 //  CHECK-DAG:   %[[FLAGS:.+]] = arith.constant 514 : i32
 //  CHECK-DAG:   %[[EMPTY:.+]] = tensor.empty() : tensor<1x1x14x14x16xi32>
 //  CHECK-NOT:   linalg.fill
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_conv_nchwc"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_conv_nchwc_i8_i8_i32"
 // CHECK-SAME:       outs(%[[EMPTY]] :
 // CHECK-SAME:       %[[FLAGS]] :
 //      CHECK:   return %[[MICRO_KERNEL]]#0
@@ -834,7 +834,7 @@ func.func @conv_nchwc_zero_fill(%input: tensor<1x1x16x16x16xf32>, %filter: tenso
 // Flag constant: 513 = 0x201 = ALLOW_GENERIC_FALLBACK_TILE_FUNCTION (0x200) | TYPE_F32F32F32 (0x1); no ACCUMULATE since the fill zeroes the accumulator
 //  CHECK-DAG:   %[[FLAGS:.+]] = arith.constant 513 : i32
 //  CHECK-DAG:   %[[EMPTY:.+]] = tensor.empty() : tensor<1x1x14x14x16xf32>
-//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_conv_nchwc"
+//      CHECK:   %[[MICRO_KERNEL:.+]]:2 = iree_codegen.ukernel.generic "iree_uk_conv_nchwc_f32_f32_f32"
 // CHECK-SAME:       outs(%[[EMPTY]] :
 // CHECK-SAME:       %[[FLAGS]] :
 //      CHECK:   return %[[MICRO_KERNEL]]#0
@@ -867,7 +867,7 @@ func.func @conv_nchwc_dynamic_tiles(%input: tensor<1x1x16x16x?xf32>, %filter: te
 //      CHECK:   %[[K0:.+]] = arith.index_cast %[[K0_DIM]] : index to i32
 //      CHECK:   %[[C0_DIM:.+]] = tensor.dim %[[INPUT]], %[[C4]]
 //      CHECK:   %[[C0:.+]] = arith.index_cast %[[C0_DIM]] : index to i32
-//      CHECK:   iree_codegen.ukernel.generic "iree_uk_conv_nchwc"
+//      CHECK:   iree_codegen.ukernel.generic "iree_uk_conv_nchwc_f32_f32_f32"
 // CHECK-SAME:       ins(%[[INPUT]], %[[FILTER]] :
 // CHECK-SAME:       outs(%[[OUTPUT]] :
 // CHECK-SAME:       %[[K0]], %[[C0]],
@@ -940,3 +940,36 @@ func.func @negative_conv_ukernel_negated_input(%input: tensor<1x1x16x16x16xf32>,
 //      CHECK:   linalg.generic
 //  CHECK-NOT:   iree_codegen.ukernel.generic
 //      CHECK:   return
+
+// -----
+
+// Both unpacks may be fused into a single dispatch after bf16 demotion.
+// CHECK-LABEL: func @unpack_mixed_types(
+// CHECK-DAG:   iree_codegen.ukernel.generic "iree_uk_unpack_f32"
+// CHECK-DAG:   iree_codegen.ukernel.generic "iree_uk_unpack_bf16"
+func.func @unpack_mixed_types(%a: tensor<2x2x4x4xf32>, %b: tensor<2x2x4x4xbf16>)
+    -> (tensor<8x8xf32>, tensor<8x8xbf16>) attributes {
+  hal.executable.target = #hal.executable.target<"llvm-cpu", "xyz", {ukernels = "unpack"}>
+} {
+  %c = tensor.empty() : tensor<8x8xf32>
+  %d = tensor.empty() : tensor<8x8xbf16>
+  %x = linalg.unpack %a inner_dims_pos = [0, 1] inner_tiles = [4, 4] into %c
+      : tensor<2x2x4x4xf32> -> tensor<8x8xf32>
+  %y = linalg.unpack %b inner_dims_pos = [0, 1] inner_tiles = [4, 4] into %d
+      : tensor<2x2x4x4xbf16> -> tensor<8x8xbf16>
+  return %x, %y : tensor<8x8xf32>, tensor<8x8xbf16>
+}
+
+// -----
+
+// CHECK-LABEL: func @unpack_external(
+// CHECK:       iree_codegen.ukernel.generic "iree_uk_unpack"
+func.func @unpack_external(%a: tensor<2x2x4x4xf32>) -> tensor<8x8xf32> attributes {
+  hal.executable.target = #hal.executable.target<"llvm-cpu", "xyz", {
+      ukernels = "unpack", link_ukernel_bitcode = false}>
+} {
+  %c = tensor.empty() : tensor<8x8xf32>
+  %x = linalg.unpack %a inner_dims_pos = [0, 1] inner_tiles = [4, 4] into %c
+      : tensor<2x2x4x4xf32> -> tensor<8x8xf32>
+  return %x : tensor<8x8xf32>
+}

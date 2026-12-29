@@ -80,6 +80,13 @@
 // documentation.
 #define IREE_UK_EXPORT
 
+// Clang emits these aliases in the standalone CPU bitcode. Each name gives
+// MLIR a distinct typed declaration while sharing the same C implementation.
+#if defined(IREE_DEVICE_STANDALONE)
+#define IREE_UK_BITCODE_ALIAS(fn, suffix) \
+  extern __typeof__(fn) fn##_##suffix __attribute__((alias(#fn)))
+#endif
+
 // Local fork of IREE_RESTRICT. We can't #include iree/base/attributes.h because
 // it drags in platform headers, via target_platform.h. TODO, consider sharing
 // this and other attributes that can be defined without any #include.

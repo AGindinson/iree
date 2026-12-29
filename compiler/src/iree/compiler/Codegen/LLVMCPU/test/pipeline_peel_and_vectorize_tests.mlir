@@ -232,13 +232,13 @@ func.func @peel_conv_nchwc_ukernel_ow() attributes {hal.executable.target = #exe
 // Full tiles:
 // CHECK:         scf.for %{{.+}} = %[[C0]] to %[[C32]] step %[[C16]]
 // CHECK-NOT:       memref.alloca
-// CHECK:           iree_codegen.ukernel.generic "iree_uk_conv_nchwc"
+// CHECK:           iree_codegen.ukernel.generic "iree_uk_conv_nchwc_f32_f32_f32"
 // CHECK-SAME:        ins(%{{.+}}, %{{.+}} : memref<1x1x3x18x16xf32
 // CHECK-SAME:        outs(%{{.+}} : memref<1x1x1x16x16xf32{{.+}}) (%{{.+}}, %{{.+}}, %{{.+}}, %[[C16]],
 
 // Peeled remainder:
 // CHECK-NOT:     memref.alloca
-// CHECK:         iree_codegen.ukernel.generic "iree_uk_conv_nchwc"
+// CHECK:         iree_codegen.ukernel.generic "iree_uk_conv_nchwc_f32_f32_f32"
 // CHECK-SAME:      ins(%{{.+}}, %{{.+}} : memref<1x1x3x6x16xf32
 // CHECK-SAME:      outs(%{{.+}} : memref<1x1x1x4x16xf32{{.+}}) (%{{.+}}, %{{.+}}, %{{.+}}, %[[C4]],
 // CHECK-NOT:     memref.alloca
@@ -296,13 +296,13 @@ func.func @peel_conv_nchwc_ukernel_ow_i8() attributes {hal.executable.target = #
 
 // Full tiles:
 // CHECK:         scf.for %{{.+}} = %[[C0]] to %[[C12]] step %[[C6]]
-// CHECK:           iree_codegen.ukernel.generic "iree_uk_conv_nchwc"
+// CHECK:           iree_codegen.ukernel.generic "iree_uk_conv_nchwc_i8_i8_i32"
 // CHECK-SAME:        ins(%{{.+}}, %{{.+}} : memref<1x1x3x8x4xi8
 // CHECK-SAME:        outs(%{{.+}} : memref<1x1x1x6x16xi32>) (%{{.+}}, %{{.+}}, %{{.+}}, %[[C6]],
 // CHECK:           arith.maxsi %{{.+}}, %{{.+}} : vector<6x16xi32>
 
 // Peeled remainder:
-// CHECK:         iree_codegen.ukernel.generic "iree_uk_conv_nchwc"
+// CHECK:         iree_codegen.ukernel.generic "iree_uk_conv_nchwc_i8_i8_i32"
 // CHECK-SAME:      ins(%{{.+}}, %{{.+}} : memref<1x1x3x4x4xi8
 // CHECK-SAME:      outs(%{{.+}} : memref<1x1x1x2x16xi32>) (%{{.+}}, %{{.+}}, %{{.+}}, %[[C2]],
 // CHECK:         arith.maxsi %{{.+}}, %{{.+}} : vector<2x16xi32>

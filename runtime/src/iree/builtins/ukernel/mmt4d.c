@@ -184,3 +184,16 @@ iree_uk_mmt4d_info(iree_uk_int32_t M0, iree_uk_int32_t N0, iree_uk_int32_t K0,
       .M0 = M0, .N0 = N0, .K0 = K0, .flags = flags, .cpu_data = cpu_data};
   return iree_uk_mmt4d_info_p(&params);
 }
+
+#ifdef IREE_DEVICE_STANDALONE
+IREE_UK_BITCODE_ALIAS(iree_uk_mmt4d, i8_i8_i32);
+IREE_UK_BITCODE_ALIAS(iree_uk_mmt4d, i8_i4_i32);
+IREE_UK_BITCODE_ALIAS(iree_uk_mmt4d, i16_i16_i32);
+IREE_UK_BITCODE_ALIAS(iree_uk_mmt4d, i16_ui4_i32);
+IREE_UK_BITCODE_ALIAS(iree_uk_mmt4d, i16_i8_i32);
+IREE_UK_BITCODE_ALIAS(iree_uk_mmt4d, f32_f32_f32);
+IREE_UK_BITCODE_ALIAS(iree_uk_mmt4d, f16_f16_f32);
+IREE_UK_BITCODE_ALIAS(iree_uk_mmt4d, f16_f16_f16);
+IREE_UK_BITCODE_ALIAS(iree_uk_mmt4d, bf16_bf16_f32);
+IREE_UK_BITCODE_ALIAS(iree_uk_mmt4d, bf16_bf16_bf16);
+#endif
